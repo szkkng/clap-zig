@@ -14,3 +14,7 @@ test "remote controls identifier" {
     try testing.expectEqualStrings(raw.CLAP_EXT_REMOTE_CONTROLS[0..], clap.ext.remote_controls.id);
     try testing.expectEqualStrings(raw.CLAP_EXT_REMOTE_CONTROLS_COMPAT[0..], clap.ext.remote_controls.id_compat);
 }
+
+test "controls per page" {
+    try testing.expectEqual(raw.CLAP_REMOTE_CONTROLS_COUNT, clap.ext.remote_controls.controls_per_page);
+}
