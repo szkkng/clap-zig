@@ -1,7 +1,7 @@
 const Version = @import("version.zig").Version;
 
 pub const Host = extern struct {
-    clap_version: Version,
+    clap_version: Version = .current,
     host_data: ?*anyopaque,
     name: [*:0]const u8,
     vendor: ?[*:0]const u8,
