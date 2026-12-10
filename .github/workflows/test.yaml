@@ -1,6 +1,7 @@
 name: Test
 
 on:
+  pull_request:
   push:
     branches: ["zig-0.17.x"]
   workflow_dispatch:
