@@ -1,18 +1,18 @@
 const abi = @import("../abi.zig");
 const gui = @import("clap_zig").ext.gui;
-const raw = @import("raw");
+const c = @import("clap_c");
 
 comptime {
-    abi.assertCompatible(raw.clap_window_t, gui.Window);
-    abi.assertCompatible(raw.clap_gui_resize_hints_t, gui.ResizeHints);
-    abi.assertCompatible(raw.clap_plugin_gui_t, gui.Plugin);
-    abi.assertCompatible(raw.clap_host_gui_t, gui.Host);
-    abi.assertEqualCString(&raw.CLAP_EXT_GUI, gui.id);
+    abi.assertCompatible(c.clap_window_t, gui.Window);
+    abi.assertCompatible(c.clap_gui_resize_hints_t, gui.ResizeHints);
+    abi.assertCompatible(c.clap_plugin_gui_t, gui.Plugin);
+    abi.assertCompatible(c.clap_host_gui_t, gui.Host);
+    abi.assertEqualCString(&c.CLAP_EXT_GUI, gui.id);
 
     const window_api = gui.window_api;
-    abi.assertEqualCString(&raw.CLAP_WINDOW_API_WIN32, window_api.win32);
-    abi.assertEqualCString(&raw.CLAP_WINDOW_API_COCOA, window_api.cocoa);
-    abi.assertEqualCString(&raw.CLAP_WINDOW_API_UIKIT, window_api.uikit);
-    abi.assertEqualCString(&raw.CLAP_WINDOW_API_X11, window_api.x11);
-    abi.assertEqualCString(&raw.CLAP_WINDOW_API_WAYLAND, window_api.wayland);
+    abi.assertEqualCString(&c.CLAP_WINDOW_API_WIN32, window_api.win32);
+    abi.assertEqualCString(&c.CLAP_WINDOW_API_COCOA, window_api.cocoa);
+    abi.assertEqualCString(&c.CLAP_WINDOW_API_UIKIT, window_api.uikit);
+    abi.assertEqualCString(&c.CLAP_WINDOW_API_X11, window_api.x11);
+    abi.assertEqualCString(&c.CLAP_WINDOW_API_WAYLAND, window_api.wayland);
 }

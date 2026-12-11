@@ -1,7 +1,7 @@
 const abi = @import("abi.zig");
 const clap = @import("clap_zig");
-const raw = @import("raw");
+const c = @import("clap_c");
 
 comptime {
-    abi.assertCompatible(raw.clap_plugin_entry_t, clap.PluginEntry);
+    abi.assertCompatible(c.clap_plugin_entry_t, clap.PluginEntry);
 }

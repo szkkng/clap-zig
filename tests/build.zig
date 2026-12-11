@@ -19,7 +19,7 @@ pub fn build(b: *std.Build) void {
                 .optimize = optimize,
                 .imports = &.{
                     .{ .name = "clap_zig", .module = b.dependency("clap_zig", .{}).module("clap_zig") },
-                    .{ .name = "raw", .module = translator.mod },
+                    .{ .name = "clap_c", .module = translator.mod },
                 },
             }),
         });
