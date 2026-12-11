@@ -8,8 +8,8 @@
             .path = "..",
         },
         .clap = .{
-            .url = "git+https://github.com/free-audio/clap.git?ref=1.2.10#195b42a004144fab0b3cf95e9c067187d15365b7",
-            .hash = "N-V-__8AAB-JOwBFtOGup87WSc2jjAlPh8eIMTZnpkjysvO1",
+            .url = "git+https://github.com/free-audio/clap.git?ref=1.2.11#e0657772aac32bb40ab383d9bc2e342ee77aab6a",
+            .hash = "N-V-__8AALCNPAAy8Jt_-psetLONso6VN-9eruncY7Lut_s2",
         },
         .translate_c = .{
             .url = "git+https://codeberg.org/ziglang/translate-c#f200bb1d0ea9228061d79cde53f46c045cd5c772",
