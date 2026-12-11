@@ -1,65 +1,57 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const surround = @import("clap_zig").ext.surround;
 const raw = @import("raw");
-const testing = @import("std").testing;
+const std = @import("std");
+const assert = std.debug.assert;
 
 comptime {
-    const surround = clap.ext.surround;
     abi.assertCompatible(raw.clap_plugin_surround_t, surround.Plugin);
     abi.assertCompatible(raw.clap_host_surround_t, surround.Host);
-}
+    assert(std.mem.eql(u8, raw.CLAP_EXT_SURROUND[0..], surround.id));
+    assert(std.mem.eql(u8, raw.CLAP_EXT_SURROUND_COMPAT[0..], surround.id_compat));
+    assert(std.mem.eql(u8, raw.CLAP_PORT_SURROUND[0..], surround.port_type.surround));
 
-test "surround identifier" {
-    try testing.expectEqualStrings(raw.CLAP_EXT_SURROUND[0..], clap.ext.surround.id);
-    try testing.expectEqualStrings(raw.CLAP_EXT_SURROUND_COMPAT[0..], clap.ext.surround.id_compat);
-    try testing.expectEqualStrings(raw.CLAP_PORT_SURROUND[0..], clap.ext.surround.port_type.surround);
-}
+    const Channel = surround.Channel;
+    assert(raw.CLAP_SURROUND_FL == @backingInt(Channel.fl));
+    assert(raw.CLAP_SURROUND_FR == @backingInt(Channel.fr));
+    assert(raw.CLAP_SURROUND_FC == @backingInt(Channel.fc));
+    assert(raw.CLAP_SURROUND_LFE == @backingInt(Channel.lfe));
+    assert(raw.CLAP_SURROUND_BL == @backingInt(Channel.bl));
+    assert(raw.CLAP_SURROUND_BR == @backingInt(Channel.br));
+    assert(raw.CLAP_SURROUND_FLC == @backingInt(Channel.flc));
+    assert(raw.CLAP_SURROUND_FRC == @backingInt(Channel.frc));
+    assert(raw.CLAP_SURROUND_BC == @backingInt(Channel.bc));
+    assert(raw.CLAP_SURROUND_SL == @backingInt(Channel.sl));
+    assert(raw.CLAP_SURROUND_SR == @backingInt(Channel.sr));
+    assert(raw.CLAP_SURROUND_TC == @backingInt(Channel.tc));
+    assert(raw.CLAP_SURROUND_TFL == @backingInt(Channel.tfl));
+    assert(raw.CLAP_SURROUND_TFC == @backingInt(Channel.tfc));
+    assert(raw.CLAP_SURROUND_TFR == @backingInt(Channel.tfr));
+    assert(raw.CLAP_SURROUND_TBL == @backingInt(Channel.tbl));
+    assert(raw.CLAP_SURROUND_TBC == @backingInt(Channel.tbc));
+    assert(raw.CLAP_SURROUND_TBR == @backingInt(Channel.tbr));
+    assert(raw.CLAP_SURROUND_TSL == @backingInt(Channel.tsl));
+    assert(raw.CLAP_SURROUND_TSR == @backingInt(Channel.tsr));
 
-test "surround channel" {
-    const Channel = clap.ext.surround.Channel;
-    try testing.expectEqual(raw.CLAP_SURROUND_FL, @backingInt(Channel.fl));
-    try testing.expectEqual(raw.CLAP_SURROUND_FR, @backingInt(Channel.fr));
-    try testing.expectEqual(raw.CLAP_SURROUND_FC, @backingInt(Channel.fc));
-    try testing.expectEqual(raw.CLAP_SURROUND_LFE, @backingInt(Channel.lfe));
-    try testing.expectEqual(raw.CLAP_SURROUND_BL, @backingInt(Channel.bl));
-    try testing.expectEqual(raw.CLAP_SURROUND_BR, @backingInt(Channel.br));
-    try testing.expectEqual(raw.CLAP_SURROUND_FLC, @backingInt(Channel.flc));
-    try testing.expectEqual(raw.CLAP_SURROUND_FRC, @backingInt(Channel.frc));
-    try testing.expectEqual(raw.CLAP_SURROUND_BC, @backingInt(Channel.bc));
-    try testing.expectEqual(raw.CLAP_SURROUND_SL, @backingInt(Channel.sl));
-    try testing.expectEqual(raw.CLAP_SURROUND_SR, @backingInt(Channel.sr));
-    try testing.expectEqual(raw.CLAP_SURROUND_TC, @backingInt(Channel.tc));
-    try testing.expectEqual(raw.CLAP_SURROUND_TFL, @backingInt(Channel.tfl));
-    try testing.expectEqual(raw.CLAP_SURROUND_TFC, @backingInt(Channel.tfc));
-    try testing.expectEqual(raw.CLAP_SURROUND_TFR, @backingInt(Channel.tfr));
-    try testing.expectEqual(raw.CLAP_SURROUND_TBL, @backingInt(Channel.tbl));
-    try testing.expectEqual(raw.CLAP_SURROUND_TBC, @backingInt(Channel.tbc));
-    try testing.expectEqual(raw.CLAP_SURROUND_TBR, @backingInt(Channel.tbr));
-    try testing.expectEqual(raw.CLAP_SURROUND_TSL, @backingInt(Channel.tsl));
-    try testing.expectEqual(raw.CLAP_SURROUND_TSR, @backingInt(Channel.tsr));
-}
-
-test "surround channel mask" {
-    const Channel = clap.ext.surround.Channel;
-    const ChannelMask = clap.ext.surround.ChannelMask;
-    try testing.expectEqual(@backingInt(ChannelMask{ .fl = true }), @as(u64, 1) << @backingInt(Channel.fl));
-    try testing.expectEqual(@backingInt(ChannelMask{ .fr = true }), @as(u64, 1) << @backingInt(Channel.fr));
-    try testing.expectEqual(@backingInt(ChannelMask{ .fc = true }), @as(u64, 1) << @backingInt(Channel.fc));
-    try testing.expectEqual(@backingInt(ChannelMask{ .lfe = true }), @as(u64, 1) << @backingInt(Channel.lfe));
-    try testing.expectEqual(@backingInt(ChannelMask{ .bl = true }), @as(u64, 1) << @backingInt(Channel.bl));
-    try testing.expectEqual(@backingInt(ChannelMask{ .br = true }), @as(u64, 1) << @backingInt(Channel.br));
-    try testing.expectEqual(@backingInt(ChannelMask{ .flc = true }), @as(u64, 1) << @backingInt(Channel.flc));
-    try testing.expectEqual(@backingInt(ChannelMask{ .frc = true }), @as(u64, 1) << @backingInt(Channel.frc));
-    try testing.expectEqual(@backingInt(ChannelMask{ .bc = true }), @as(u64, 1) << @backingInt(Channel.bc));
-    try testing.expectEqual(@backingInt(ChannelMask{ .sl = true }), @as(u64, 1) << @backingInt(Channel.sl));
-    try testing.expectEqual(@backingInt(ChannelMask{ .sr = true }), @as(u64, 1) << @backingInt(Channel.sr));
-    try testing.expectEqual(@backingInt(ChannelMask{ .tc = true }), @as(u64, 1) << @backingInt(Channel.tc));
-    try testing.expectEqual(@backingInt(ChannelMask{ .tfl = true }), @as(u64, 1) << @backingInt(Channel.tfl));
-    try testing.expectEqual(@backingInt(ChannelMask{ .tfc = true }), @as(u64, 1) << @backingInt(Channel.tfc));
-    try testing.expectEqual(@backingInt(ChannelMask{ .tfr = true }), @as(u64, 1) << @backingInt(Channel.tfr));
-    try testing.expectEqual(@backingInt(ChannelMask{ .tbl = true }), @as(u64, 1) << @backingInt(Channel.tbl));
-    try testing.expectEqual(@backingInt(ChannelMask{ .tbc = true }), @as(u64, 1) << @backingInt(Channel.tbc));
-    try testing.expectEqual(@backingInt(ChannelMask{ .tbr = true }), @as(u64, 1) << @backingInt(Channel.tbr));
-    try testing.expectEqual(@backingInt(ChannelMask{ .tsl = true }), @as(u64, 1) << @backingInt(Channel.tsl));
-    try testing.expectEqual(@backingInt(ChannelMask{ .tsr = true }), @as(u64, 1) << @backingInt(Channel.tsr));
+    const ChannelMask = surround.ChannelMask;
+    assert(@backingInt(ChannelMask{ .fl = true }) == @as(u64, 1) << @backingInt(Channel.fl));
+    assert(@backingInt(ChannelMask{ .fr = true }) == @as(u64, 1) << @backingInt(Channel.fr));
+    assert(@backingInt(ChannelMask{ .fc = true }) == @as(u64, 1) << @backingInt(Channel.fc));
+    assert(@backingInt(ChannelMask{ .lfe = true }) == @as(u64, 1) << @backingInt(Channel.lfe));
+    assert(@backingInt(ChannelMask{ .bl = true }) == @as(u64, 1) << @backingInt(Channel.bl));
+    assert(@backingInt(ChannelMask{ .br = true }) == @as(u64, 1) << @backingInt(Channel.br));
+    assert(@backingInt(ChannelMask{ .flc = true }) == @as(u64, 1) << @backingInt(Channel.flc));
+    assert(@backingInt(ChannelMask{ .frc = true }) == @as(u64, 1) << @backingInt(Channel.frc));
+    assert(@backingInt(ChannelMask{ .bc = true }) == @as(u64, 1) << @backingInt(Channel.bc));
+    assert(@backingInt(ChannelMask{ .sl = true }) == @as(u64, 1) << @backingInt(Channel.sl));
+    assert(@backingInt(ChannelMask{ .sr = true }) == @as(u64, 1) << @backingInt(Channel.sr));
+    assert(@backingInt(ChannelMask{ .tc = true }) == @as(u64, 1) << @backingInt(Channel.tc));
+    assert(@backingInt(ChannelMask{ .tfl = true }) == @as(u64, 1) << @backingInt(Channel.tfl));
+    assert(@backingInt(ChannelMask{ .tfc = true }) == @as(u64, 1) << @backingInt(Channel.tfc));
+    assert(@backingInt(ChannelMask{ .tfr = true }) == @as(u64, 1) << @backingInt(Channel.tfr));
+    assert(@backingInt(ChannelMask{ .tbl = true }) == @as(u64, 1) << @backingInt(Channel.tbl));
+    assert(@backingInt(ChannelMask{ .tbc = true }) == @as(u64, 1) << @backingInt(Channel.tbc));
+    assert(@backingInt(ChannelMask{ .tbr = true }) == @as(u64, 1) << @backingInt(Channel.tbr));
+    assert(@backingInt(ChannelMask{ .tsl = true }) == @as(u64, 1) << @backingInt(Channel.tsl));
+    assert(@backingInt(ChannelMask{ .tsr = true }) == @as(u64, 1) << @backingInt(Channel.tsr));
 }

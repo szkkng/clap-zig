@@ -1,8 +1,8 @@
 const clap = @import("clap_zig");
 const raw = @import("raw");
-const testing = @import("std").testing;
+const assert = @import("std").debug.assert;
 
-test "string size constants" {
-    try testing.expectEqual(raw.CLAP_NAME_SIZE, clap.name_size);
-    try testing.expectEqual(raw.CLAP_PATH_SIZE, clap.path_size);
+comptime {
+    assert(raw.CLAP_NAME_SIZE == clap.name_size);
+    assert(raw.CLAP_PATH_SIZE == clap.path_size);
 }

@@ -1,13 +1,11 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const audio_ports_config_info = @import("clap_zig").ext.audio_ports_config_info;
 const raw = @import("raw");
-const testing = @import("std").testing;
+const std = @import("std");
+const assert = std.debug.assert;
 
 comptime {
-    abi.assertCompatible(raw.clap_plugin_audio_ports_config_info_t, clap.ext.audio_ports_config_info.Plugin);
-}
-
-test "audio port config info identifiers" {
-    try testing.expectEqualStrings(raw.CLAP_EXT_AUDIO_PORTS_CONFIG_INFO[0..], clap.ext.audio_ports_config_info.id);
-    try testing.expectEqualStrings(raw.CLAP_EXT_AUDIO_PORTS_CONFIG_INFO_COMPAT[0..], clap.ext.audio_ports_config_info.id_compat);
+    abi.assertCompatible(raw.clap_plugin_audio_ports_config_info_t, audio_ports_config_info.Plugin);
+    assert(std.mem.eql(u8, raw.CLAP_EXT_AUDIO_PORTS_CONFIG_INFO[0..], audio_ports_config_info.id));
+    assert(std.mem.eql(u8, raw.CLAP_EXT_AUDIO_PORTS_CONFIG_INFO_COMPAT[0..], audio_ports_config_info.id_compat));
 }

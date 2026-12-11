@@ -1,23 +1,19 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const log = @import("clap_zig").ext.log;
 const raw = @import("raw");
-const testing = @import("std").testing;
+const std = @import("std");
+const assert = std.debug.assert;
 
 comptime {
-    abi.assertCompatible(raw.clap_host_log_t, clap.ext.log.Host);
-}
+    abi.assertCompatible(raw.clap_host_log_t, log.Host);
+    assert(std.mem.eql(u8, raw.CLAP_EXT_LOG[0..], log.id));
 
-test "log identifier" {
-    try testing.expectEqualStrings(raw.CLAP_EXT_LOG[0..], clap.ext.log.id);
-}
-
-test "log severity" {
-    const Severity = clap.ext.log.Severity;
-    try testing.expectEqual(raw.CLAP_LOG_DEBUG, @backingInt(Severity.debug));
-    try testing.expectEqual(raw.CLAP_LOG_INFO, @backingInt(Severity.info));
-    try testing.expectEqual(raw.CLAP_LOG_WARNING, @backingInt(Severity.warning));
-    try testing.expectEqual(raw.CLAP_LOG_ERROR, @backingInt(Severity.@"error"));
-    try testing.expectEqual(raw.CLAP_LOG_FATAL, @backingInt(Severity.fatal));
-    try testing.expectEqual(raw.CLAP_LOG_HOST_MISBEHAVING, @backingInt(Severity.host_misbehaving));
-    try testing.expectEqual(raw.CLAP_LOG_PLUGIN_MISBEHAVING, @backingInt(Severity.plugin_misbehaving));
+    const Severity = log.Severity;
+    assert(raw.CLAP_LOG_DEBUG == @backingInt(Severity.debug));
+    assert(raw.CLAP_LOG_INFO == @backingInt(Severity.info));
+    assert(raw.CLAP_LOG_WARNING == @backingInt(Severity.warning));
+    assert(raw.CLAP_LOG_ERROR == @backingInt(Severity.@"error"));
+    assert(raw.CLAP_LOG_FATAL == @backingInt(Severity.fatal));
+    assert(raw.CLAP_LOG_HOST_MISBEHAVING == @backingInt(Severity.host_misbehaving));
+    assert(raw.CLAP_LOG_PLUGIN_MISBEHAVING == @backingInt(Severity.plugin_misbehaving));
 }

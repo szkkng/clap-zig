@@ -1,4 +1,4 @@
-test {
+comptime {
     _ = @import("audio_buffer.zig");
     _ = @import("color.zig");
     _ = @import("entry.zig");

@@ -1,4 +1,4 @@
-test {
+comptime {
     _ = @import("ext/ambisonic.zig");
     _ = @import("ext/audio_ports.zig");
     _ = @import("ext/audio_ports_activation.zig");
