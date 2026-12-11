@@ -7,20 +7,29 @@
     };
   };
 
-  outputs = {
-    nixpkgs,
-    zig,
-    ...
-  }: let
-    forAllSystems = f:
-      builtins.mapAttrs
-      (system: pkgs: f pkgs zig.packages.${system}.zig_0_18_0_dev_1005)
-      nixpkgs.legacyPackages;
-  in {
-    devShells = forAllSystems (pkgs: zig: {
-      default = pkgs.mkShellNoCC {
-        packages = [zig zig.zls];
-      };
-    });
-  };
+  outputs =
+    {
+      nixpkgs,
+      zig,
+      ...
+    }:
+    let
+      forAllSystems =
+        f:
+        builtins.mapAttrs (
+          system: pkgs: f pkgs zig.packages.${system}.zig_0_18_0_dev_1005
+        ) nixpkgs.legacyPackages;
+    in
+    {
+      devShells = forAllSystems (
+        pkgs: zig: {
+          default = pkgs.mkShellNoCC {
+            packages = [
+              zig
+              zig.zls
+            ];
+          };
+        }
+      );
+    };
 }
