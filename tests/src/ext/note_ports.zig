@@ -1,37 +1,27 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const note_ports = @import("clap_zig").ext.note_ports;
 const raw = @import("raw");
-const testing = @import("std").testing;
+const assert = @import("std").debug.assert;
 
 comptime {
-    const note_ports = clap.ext.note_ports;
     abi.assertCompatible(raw.clap_note_port_info_t, note_ports.Info);
     abi.assertCompatible(raw.clap_plugin_note_ports_t, note_ports.Plugin);
     abi.assertCompatible(raw.clap_host_note_ports_t, note_ports.Host);
-}
+    abi.assertEqualCString(&raw.CLAP_EXT_NOTE_PORTS, note_ports.id);
 
-test "note ports identifier" {
-    try abi.expectEqualCString(&raw.CLAP_EXT_NOTE_PORTS, clap.ext.note_ports.id);
-}
+    const Dialects = note_ports.Dialects;
+    assert(raw.CLAP_NOTE_DIALECT_CLAP == @backingInt(Dialects{ .clap = true }));
+    assert(raw.CLAP_NOTE_DIALECT_MIDI == @backingInt(Dialects{ .midi = true }));
+    assert(raw.CLAP_NOTE_DIALECT_MIDI_MPE == @backingInt(Dialects{ .midi_mpe = true }));
+    assert(raw.CLAP_NOTE_DIALECT_MIDI2 == @backingInt(Dialects{ .midi2 = true }));
 
-test "note dialects" {
-    const Dialects = clap.ext.note_ports.Dialects;
-    try testing.expectEqual(raw.CLAP_NOTE_DIALECT_CLAP, @backingInt(Dialects{ .clap = true }));
-    try testing.expectEqual(raw.CLAP_NOTE_DIALECT_MIDI, @backingInt(Dialects{ .midi = true }));
-    try testing.expectEqual(raw.CLAP_NOTE_DIALECT_MIDI_MPE, @backingInt(Dialects{ .midi_mpe = true }));
-    try testing.expectEqual(raw.CLAP_NOTE_DIALECT_MIDI2, @backingInt(Dialects{ .midi2 = true }));
-}
+    const Dialect = note_ports.Dialect;
+    assert(raw.CLAP_NOTE_DIALECT_CLAP == @backingInt(Dialect.clap));
+    assert(raw.CLAP_NOTE_DIALECT_MIDI == @backingInt(Dialect.midi));
+    assert(raw.CLAP_NOTE_DIALECT_MIDI_MPE == @backingInt(Dialect.midi_mpe));
+    assert(raw.CLAP_NOTE_DIALECT_MIDI2 == @backingInt(Dialect.midi2));
 
-test "note dialect" {
-    const Dialect = clap.ext.note_ports.Dialect;
-    try testing.expectEqual(raw.CLAP_NOTE_DIALECT_CLAP, @backingInt(Dialect.clap));
-    try testing.expectEqual(raw.CLAP_NOTE_DIALECT_MIDI, @backingInt(Dialect.midi));
-    try testing.expectEqual(raw.CLAP_NOTE_DIALECT_MIDI_MPE, @backingInt(Dialect.midi_mpe));
-    try testing.expectEqual(raw.CLAP_NOTE_DIALECT_MIDI2, @backingInt(Dialect.midi2));
-}
-
-test "hsot rescan flags" {
-    const Flags = clap.ext.note_ports.Host.RescanFlags;
-    try testing.expectEqual(raw.CLAP_NOTE_PORTS_RESCAN_ALL, @backingInt(Flags{ .all = true }));
-    try testing.expectEqual(raw.CLAP_NOTE_PORTS_RESCAN_NAMES, @backingInt(Flags{ .names = true }));
+    const RescanFlags = note_ports.Host.RescanFlags;
+    assert(raw.CLAP_NOTE_PORTS_RESCAN_ALL == @backingInt(RescanFlags{ .all = true }));
+    assert(raw.CLAP_NOTE_PORTS_RESCAN_NAMES == @backingInt(RescanFlags{ .names = true }));
 }

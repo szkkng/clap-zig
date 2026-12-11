@@ -1,10 +1,9 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const context_menu = @import("clap_zig").ext.context_menu;
 const raw = @import("raw");
-const testing = @import("std").testing;
+const assert = @import("std").debug.assert;
 
 comptime {
-    const context_menu = clap.ext.context_menu;
     abi.assertCompatible(raw.clap_context_menu_target_t, context_menu.Target);
     abi.assertCompatible(raw.clap_context_menu_entry_t, context_menu.Entry);
     abi.assertCompatible(raw.clap_context_menu_check_entry_t, context_menu.CheckEntry);
@@ -13,25 +12,18 @@ comptime {
     abi.assertCompatible(raw.clap_context_menu_builder_t, context_menu.Builder);
     abi.assertCompatible(raw.clap_plugin_context_menu_t, context_menu.Plugin);
     abi.assertCompatible(raw.clap_host_context_menu_t, context_menu.Host);
-}
+    abi.assertEqualCString(&raw.CLAP_EXT_CONTEXT_MENU, context_menu.id);
+    abi.assertEqualCString(&raw.CLAP_EXT_CONTEXT_MENU_COMPAT, context_menu.id_compat);
 
-test "context menu identifiers" {
-    try abi.expectEqualCString(&raw.CLAP_EXT_CONTEXT_MENU, clap.ext.context_menu.id);
-    try abi.expectEqualCString(&raw.CLAP_EXT_CONTEXT_MENU_COMPAT, clap.ext.context_menu.id_compat);
-}
+    const TargetKind = context_menu.Target.Kind;
+    assert(raw.CLAP_CONTEXT_MENU_TARGET_KIND_GLOBAL == @backingInt(TargetKind.global));
+    assert(raw.CLAP_CONTEXT_MENU_TARGET_KIND_PARAM == @backingInt(TargetKind.param));
 
-test "context menu target kind" {
-    const TargetKind = clap.ext.context_menu.Target.Kind;
-    try testing.expectEqual(raw.CLAP_CONTEXT_MENU_TARGET_KIND_GLOBAL, @backingInt(TargetKind.global));
-    try testing.expectEqual(raw.CLAP_CONTEXT_MENU_TARGET_KIND_PARAM, @backingInt(TargetKind.param));
-}
-
-test "context menu item kind" {
-    const ItemKind = clap.ext.context_menu.ItemKind;
-    try testing.expectEqual(raw.CLAP_CONTEXT_MENU_ITEM_ENTRY, @backingInt(ItemKind.entry));
-    try testing.expectEqual(raw.CLAP_CONTEXT_MENU_ITEM_CHECK_ENTRY, @backingInt(ItemKind.check_entry));
-    try testing.expectEqual(raw.CLAP_CONTEXT_MENU_ITEM_SEPARATOR, @backingInt(ItemKind.separator));
-    try testing.expectEqual(raw.CLAP_CONTEXT_MENU_ITEM_BEGIN_SUBMENU, @backingInt(ItemKind.begin_submenu));
-    try testing.expectEqual(raw.CLAP_CONTEXT_MENU_ITEM_END_SUBMENU, @backingInt(ItemKind.end_submenu));
-    try testing.expectEqual(raw.CLAP_CONTEXT_MENU_ITEM_TITLE, @backingInt(ItemKind.title));
+    const ItemKind = context_menu.ItemKind;
+    assert(raw.CLAP_CONTEXT_MENU_ITEM_ENTRY == @backingInt(ItemKind.entry));
+    assert(raw.CLAP_CONTEXT_MENU_ITEM_CHECK_ENTRY == @backingInt(ItemKind.check_entry));
+    assert(raw.CLAP_CONTEXT_MENU_ITEM_SEPARATOR == @backingInt(ItemKind.separator));
+    assert(raw.CLAP_CONTEXT_MENU_ITEM_BEGIN_SUBMENU == @backingInt(ItemKind.begin_submenu));
+    assert(raw.CLAP_CONTEXT_MENU_ITEM_END_SUBMENU == @backingInt(ItemKind.end_submenu));
+    assert(raw.CLAP_CONTEXT_MENU_ITEM_TITLE == @backingInt(ItemKind.title));
 }

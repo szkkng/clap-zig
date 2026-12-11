@@ -1,18 +1,13 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const render = @import("clap_zig").ext.render;
 const raw = @import("raw");
-const testing = @import("std").testing;
+const assert = @import("std").debug.assert;
 
 comptime {
-    abi.assertCompatible(raw.clap_plugin_render_t, clap.ext.render.Plugin);
-}
+    abi.assertCompatible(raw.clap_plugin_render_t, render.Plugin);
+    abi.assertEqualCString(&raw.CLAP_EXT_RENDER, render.id);
 
-test "render identifier" {
-    try abi.expectEqualCString(&raw.CLAP_EXT_RENDER, clap.ext.render.id);
-}
-
-test "render mode" {
-    const Mode = clap.ext.render.Mode;
-    try testing.expectEqual(raw.CLAP_RENDER_REALTIME, @backingInt(Mode.realtime));
-    try testing.expectEqual(raw.CLAP_RENDER_OFFLINE, @backingInt(Mode.offline));
+    const Mode = render.Mode;
+    assert(raw.CLAP_RENDER_REALTIME == @backingInt(Mode.realtime));
+    assert(raw.CLAP_RENDER_OFFLINE == @backingInt(Mode.offline));
 }

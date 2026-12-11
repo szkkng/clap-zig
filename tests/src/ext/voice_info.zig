@@ -1,23 +1,12 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const voice_info = @import("clap_zig").ext.voice_info;
 const raw = @import("raw");
-const testing = @import("std").testing;
+const assert = @import("std").debug.assert;
 
 comptime {
-    const voice_info = clap.ext.voice_info;
     abi.assertCompatible(raw.clap_voice_info_t, voice_info.Info);
     abi.assertCompatible(raw.clap_plugin_voice_info_t, voice_info.Plugin);
     abi.assertCompatible(raw.clap_host_voice_info_t, voice_info.Host);
-}
-
-test "voice info identifier" {
-    try abi.expectEqualCString(&raw.CLAP_EXT_VOICE_INFO, clap.ext.voice_info.id);
-}
-
-test "voice info flags" {
-    const Flags = clap.ext.voice_info.Info.Flags;
-    try testing.expectEqual(
-        @as(u64, @intCast(raw.CLAP_VOICE_INFO_SUPPORTS_OVERLAPPING_NOTES)),
-        @backingInt(Flags{ .supports_overlapping_notes = true }),
-    );
+    abi.assertEqualCString(&raw.CLAP_EXT_VOICE_INFO, voice_info.id);
+    assert(raw.CLAP_VOICE_INFO_SUPPORTS_OVERLAPPING_NOTES == @backingInt(voice_info.Info.Flags{ .supports_overlapping_notes = true }));
 }

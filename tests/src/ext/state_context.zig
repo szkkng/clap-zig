@@ -1,19 +1,14 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const state_context = @import("clap_zig").ext.state_context;
 const raw = @import("raw");
-const testing = @import("std").testing;
+const assert = @import("std").debug.assert;
 
 comptime {
-    abi.assertCompatible(raw.clap_plugin_state_context_t, clap.ext.state_context.Plugin);
-}
+    abi.assertCompatible(raw.clap_plugin_state_context_t, state_context.Plugin);
+    abi.assertEqualCString(&raw.CLAP_EXT_STATE_CONTEXT, state_context.id);
 
-test "state context identifier" {
-    try abi.expectEqualCString(&raw.CLAP_EXT_STATE_CONTEXT, clap.ext.state_context.id);
-}
-
-test "state context type" {
-    const Type = clap.ext.state_context.Type;
-    try testing.expectEqual(raw.CLAP_STATE_CONTEXT_FOR_PRESET, @backingInt(Type.preset));
-    try testing.expectEqual(raw.CLAP_STATE_CONTEXT_FOR_DUPLICATE, @backingInt(Type.duplicate));
-    try testing.expectEqual(raw.CLAP_STATE_CONTEXT_FOR_PROJECT, @backingInt(Type.project));
+    const Type = state_context.Type;
+    assert(raw.CLAP_STATE_CONTEXT_FOR_PRESET == @backingInt(Type.preset));
+    assert(raw.CLAP_STATE_CONTEXT_FOR_DUPLICATE == @backingInt(Type.duplicate));
+    assert(raw.CLAP_STATE_CONTEXT_FOR_PROJECT == @backingInt(Type.project));
 }

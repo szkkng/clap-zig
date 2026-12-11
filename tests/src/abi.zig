@@ -174,9 +174,6 @@ fn fail(comptime pair: TypePair, comptime reason: []const u8) noreturn {
     ));
 }
 
-pub fn expectEqualCString(expected: []const c_char, actual: [:0]const u8) !void {
-    return std.testing.expectEqualStrings(
-        std.mem.sliceAsBytes(expected),
-        std.mem.absorbSentinel(actual),
-    );
+pub fn assertEqualCString(comptime expected: []const c_char, comptime actual: [:0]const u8) void {
+    std.debug.assert(std.mem.eql(u8, std.mem.sliceAsBytes(expected), std.mem.absorbSentinel(actual)));
 }

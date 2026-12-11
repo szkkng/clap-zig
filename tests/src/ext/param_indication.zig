@@ -1,22 +1,17 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const param_indication = @import("clap_zig").ext.param_indication;
 const raw = @import("raw");
-const testing = @import("std").testing;
+const assert = @import("std").debug.assert;
 
 comptime {
-    abi.assertCompatible(raw.clap_plugin_param_indication_t, clap.ext.param_indication.Plugin);
-}
+    abi.assertCompatible(raw.clap_plugin_param_indication_t, param_indication.Plugin);
+    abi.assertEqualCString(&raw.CLAP_EXT_PARAM_INDICATION, param_indication.id);
+    abi.assertEqualCString(&raw.CLAP_EXT_PARAM_INDICATION_COMPAT, param_indication.id_compat);
 
-test "param indication identifier" {
-    try abi.expectEqualCString(&raw.CLAP_EXT_PARAM_INDICATION, clap.ext.param_indication.id);
-    try abi.expectEqualCString(&raw.CLAP_EXT_PARAM_INDICATION_COMPAT, clap.ext.param_indication.id_compat);
-}
-
-test "automation state" {
-    const AutomationState = clap.ext.param_indication.AutomationState;
-    try testing.expectEqual(raw.CLAP_PARAM_INDICATION_AUTOMATION_NONE, @backingInt(AutomationState.none));
-    try testing.expectEqual(raw.CLAP_PARAM_INDICATION_AUTOMATION_PRESENT, @backingInt(AutomationState.present));
-    try testing.expectEqual(raw.CLAP_PARAM_INDICATION_AUTOMATION_PLAYING, @backingInt(AutomationState.playing));
-    try testing.expectEqual(raw.CLAP_PARAM_INDICATION_AUTOMATION_RECORDING, @backingInt(AutomationState.recording));
-    try testing.expectEqual(raw.CLAP_PARAM_INDICATION_AUTOMATION_OVERRIDING, @backingInt(AutomationState.overriding));
+    const AutomationState = param_indication.AutomationState;
+    assert(raw.CLAP_PARAM_INDICATION_AUTOMATION_NONE == @backingInt(AutomationState.none));
+    assert(raw.CLAP_PARAM_INDICATION_AUTOMATION_PRESENT == @backingInt(AutomationState.present));
+    assert(raw.CLAP_PARAM_INDICATION_AUTOMATION_PLAYING == @backingInt(AutomationState.playing));
+    assert(raw.CLAP_PARAM_INDICATION_AUTOMATION_RECORDING == @backingInt(AutomationState.recording));
+    assert(raw.CLAP_PARAM_INDICATION_AUTOMATION_OVERRIDING == @backingInt(AutomationState.overriding));
 }

@@ -1,11 +1,8 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const plugin = @import("clap_zig").factory.plugin;
 const raw = @import("raw");
 
 comptime {
-    abi.assertCompatible(raw.clap_plugin_factory_t, clap.factory.plugin.Factory);
-}
-
-test "plugin factory id" {
-    try abi.expectEqualCString(&raw.CLAP_PLUGIN_FACTORY_ID, clap.factory.plugin.id);
+    abi.assertCompatible(raw.clap_plugin_factory_t, plugin.Factory);
+    abi.assertEqualCString(&raw.CLAP_PLUGIN_FACTORY_ID, plugin.id);
 }

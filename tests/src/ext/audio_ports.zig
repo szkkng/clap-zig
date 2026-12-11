@@ -1,45 +1,37 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const audio_ports = @import("clap_zig").ext.audio_ports;
 const raw = @import("raw");
-const testing = @import("std").testing;
+const assert = @import("std").debug.assert;
 
 comptime {
-    const audio_ports = clap.ext.audio_ports;
     abi.assertCompatible(raw.clap_audio_port_info_t, audio_ports.Info);
     abi.assertCompatible(raw.clap_plugin_audio_ports_t, audio_ports.Plugin);
     abi.assertCompatible(raw.clap_host_audio_ports_t, audio_ports.Host);
-}
+    abi.assertEqualCString(&raw.CLAP_EXT_AUDIO_PORTS, audio_ports.id);
 
-test "audio port identifiers" {
-    try abi.expectEqualCString(&raw.CLAP_EXT_AUDIO_PORTS, clap.ext.audio_ports.id);
-    try abi.expectEqualCString(&raw.CLAP_PORT_MONO, clap.ext.audio_ports.port_type.mono);
-    try abi.expectEqualCString(&raw.CLAP_PORT_STEREO, clap.ext.audio_ports.port_type.stereo);
-}
+    const port_type = audio_ports.port_type;
+    abi.assertEqualCString(&raw.CLAP_PORT_MONO, port_type.mono);
+    abi.assertEqualCString(&raw.CLAP_PORT_STEREO, port_type.stereo);
 
-test "audio port info flags" {
-    const Flags = clap.ext.audio_ports.Info.Flags;
-    try testing.expectEqual(raw.CLAP_AUDIO_PORT_IS_MAIN, @backingInt(Flags{ .is_main = true }));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORT_SUPPORTS_64BITS, @backingInt(Flags{ .supports_64bits = true }));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORT_PREFERS_64BITS, @backingInt(Flags{ .prefers_64bits = true }));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORT_REQUIRES_COMMON_SAMPLE_SIZE, @backingInt(Flags{ .requires_common_sample_size = true }));
-}
+    const Flags = audio_ports.Info.Flags;
+    assert(raw.CLAP_AUDIO_PORT_IS_MAIN == @backingInt(Flags{ .is_main = true }));
+    assert(raw.CLAP_AUDIO_PORT_SUPPORTS_64BITS == @backingInt(Flags{ .supports_64bits = true }));
+    assert(raw.CLAP_AUDIO_PORT_PREFERS_64BITS == @backingInt(Flags{ .prefers_64bits = true }));
+    assert(raw.CLAP_AUDIO_PORT_REQUIRES_COMMON_SAMPLE_SIZE == @backingInt(Flags{ .requires_common_sample_size = true }));
 
-test "host audio ports rescan flag" {
-    const Flag = clap.ext.audio_ports.Host.RescanFlag;
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_NAMES, @backingInt(Flag.names));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_FLAGS, @backingInt(Flag.flags));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_CHANNEL_COUNT, @backingInt(Flag.channel_count));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_PORT_TYPE, @backingInt(Flag.port_type));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_IN_PLACE_PAIR, @backingInt(Flag.in_place_pair));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_LIST, @backingInt(Flag.list));
-}
+    const RescanFlag = audio_ports.Host.RescanFlag;
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_NAMES == @backingInt(RescanFlag.names));
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_FLAGS == @backingInt(RescanFlag.flags));
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_CHANNEL_COUNT == @backingInt(RescanFlag.channel_count));
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_PORT_TYPE == @backingInt(RescanFlag.port_type));
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_IN_PLACE_PAIR == @backingInt(RescanFlag.in_place_pair));
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_LIST == @backingInt(RescanFlag.list));
 
-test "host audio ports rescan flags" {
-    const Flags = clap.ext.audio_ports.Host.RescanFlags;
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_NAMES, @backingInt(Flags{ .names = true }));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_FLAGS, @backingInt(Flags{ .flags = true }));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_CHANNEL_COUNT, @backingInt(Flags{ .channel_count = true }));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_PORT_TYPE, @backingInt(Flags{ .port_type = true }));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_IN_PLACE_PAIR, @backingInt(Flags{ .in_place_pair = true }));
-    try testing.expectEqual(raw.CLAP_AUDIO_PORTS_RESCAN_LIST, @backingInt(Flags{ .list = true }));
+    const RescanFlags = audio_ports.Host.RescanFlags;
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_NAMES == @backingInt(RescanFlags{ .names = true }));
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_FLAGS == @backingInt(RescanFlags{ .flags = true }));
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_CHANNEL_COUNT == @backingInt(RescanFlags{ .channel_count = true }));
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_PORT_TYPE == @backingInt(RescanFlags{ .port_type = true }));
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_IN_PLACE_PAIR == @backingInt(RescanFlags{ .in_place_pair = true }));
+    assert(raw.CLAP_AUDIO_PORTS_RESCAN_LIST == @backingInt(RescanFlags{ .list = true }));
 }

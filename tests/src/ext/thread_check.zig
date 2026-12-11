@@ -1,11 +1,8 @@
 const abi = @import("../abi.zig");
-const clap = @import("clap_zig");
+const thread_check = @import("clap_zig").ext.thread_check;
 const raw = @import("raw");
 
 comptime {
-    abi.assertCompatible(raw.clap_host_thread_check_t, clap.ext.thread_check.Host);
-}
-
-test "thread check identifier" {
-    try abi.expectEqualCString(&raw.CLAP_EXT_THREAD_CHECK, clap.ext.thread_check.id);
+    abi.assertCompatible(raw.clap_host_thread_check_t, thread_check.Host);
+    abi.assertEqualCString(&raw.CLAP_EXT_THREAD_CHECK, thread_check.id);
 }
