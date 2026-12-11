@@ -6,7 +6,7 @@ pub const Version = extern struct {
     pub const current: Version = .{
         .major = 1,
         .minor = 2,
-        .revision = 10,
+        .revision = 11,
     };
 
     pub fn isCompatible(self: Version) bool {
